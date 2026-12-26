@@ -1,6 +1,6 @@
-import fs from "node:fs";
+import { readFileSync as read, writeFileSync as write, readdirSync as list } from "node:fs";
 
-const [name] = fs.readdirSync("/input");
-const text = fs.readFileSync("/input/" + name, "utf8");
+const [file] = list("/input");
+const swapped = read("/input/" + file, "utf8").replace(/([^\n])([^\n])/gu, "$2$1");
 
-fs.writeFileSync("/output/" + name.slice(0, -3) + ".out", text.replace(/([^\n])([^\n])/gu, "$2$1"));
+write("/output/" + file.slice(0, -3) + ".out", swapped);
