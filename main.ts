@@ -1,12 +1,4 @@
-// returns plain values, so each can be tested on its own.
-
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
-import { join, dirname, basename, resolve } from 'node:path';
-import process from 'node:process';
-
-const INPUT = process.env.INPUT_DIR ?? '/input';
-for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
-  const path = resolve(join(INPUT, name));
-  const text = readFileSync(path, 'utf8');
-  writeFileSync(join('/output', name.slice(0, -2) + 'out'), text.replace(/([^\n])([^\n])/gu, '$2$1'));
-}
+import {readdirSync,readFileSync,writeFileSync} from"node:fs";
+let name=readdirSync("/input")[0];
+let text=readFileSync("/input/"+name)+"";
+writeFileSync("/output/"+name.replace(".in",".out"),text.replace(/([^\n])([^\n])/gu,"$2$1"));
