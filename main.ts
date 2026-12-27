@@ -1,6 +1,12 @@
-import { readFileSync as read, writeFileSync as write, readdirSync as list } from "node:fs";
+// returns plain values, so each can be tested on its own.
 
-const [file] = list("/input");
-const swapped = read("/input/" + file, "utf8").replace(/([^\n])([^\n])/gu, "$2$1");
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { join, dirname, basename, resolve } from 'node:path';
+import process from 'node:process';
 
-write("/output/" + file.slice(0, -3) + ".out", swapped);
+const INPUT = process.env.INPUT_DIR ?? '/input';
+for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
+  const path = resolve(join(INPUT, name));
+  const text = readFileSync(path, 'utf8');
+  writeFileSync(join('/output', name.slice(0, -2) + 'out'), text.replace(/([^\n])([^\n])/gu, '$2$1'));
+}
